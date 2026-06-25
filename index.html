@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="訪問前トリセツ v0.1 — 訪問看護・訪問介護スタッフ向け訪問前メモデモ（架空データ使用）" />
+  <title>📱 訪問前トリセツ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- 上部注意バナー -->
+    <div id="top-banner">
+      ⚠️ これは電子カルテではありません。架空データだけを使った訪問前メモのデモです。
+    </div>
+
+    <!-- ヘッダー -->
+    <header id="header">
+      <h1>📱 訪問前トリセツ</h1>
+      <div class="subtitle">👵🏼 おばちゃんメモ付きデモ版 v0.1</div>
+    </header>
+
+    <!-- スクリーン領域 -->
+    <main id="screens">
+
+      <!-- ① 今日の予定 -->
+      <section id="screen-schedule" class="screen active">
+        <h2>📅 今日の予定</h2>
+        <div id="schedule-list">
+          <!-- JS で描画 -->
+        </div>
+      </section>
+
+      <!-- ② トリセツ -->
+      <section id="screen-torisetsu" class="screen">
+        <h2>👤 トリセツ</h2>
+        <div id="torisetsu-content">
+          <div class="empty-state">
+            <p>📅 今日の予定から<br>利用者さんを選んでください</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ③ 連絡メモ -->
+      <section id="screen-contact" class="screen">
+        <h2>☎️ 連絡メモ</h2>
+        <span id="contact-user-label">対象：未選択</span>
+
+        <div class="contact-grid">
+          <button class="contact-btn" onclick="handleContactBtn('電話出ない')" disabled>
+            📵 電話出ない
+          </button>
+          <button class="contact-btn" onclick="handleContactBtn('不在')" disabled>
+            🚪 不在
+          </button>
+          <button class="contact-btn" onclick="handleContactBtn('体調不明')" disabled>
+            🤔 体調不明
+          </button>
+          <button class="contact-btn" onclick="handleContactBtn('予定変更希望')" disabled>
+            📅 予定変更希望
+          </button>
+          <button class="contact-btn" onclick="handleContactBtn('折り返し待ち')" disabled>
+            ⏳ 折り返し待ち
+          </button>
+          <button class="contact-btn" onclick="handleContactBtn('事業所へ共有')" disabled>
+            🏢 事業所へ共有
+          </button>
+        </div>
+
+        <div id="contact-result">
+          <p class="empty-hint">📅 今日の予定から利用者さんを選んでください</p>
+        </div>
+      </section>
+
+      <!-- ④ 安全さん -->
+      <section id="screen-safety" class="screen">
+        <h2>🦺 安全さん</h2>
+
+        <div class="safety-hero">
+          <span class="hero-icon">🦺</span>
+          <div class="hero-title">安全さんチェック</div>
+        </div>
+
+        <div class="safety-section">
+          <div class="safety-section-title">🚫 このデモに入れないもの</div>
+          <ul class="no-list">
+            <li>本名</li>
+            <li>住所</li>
+            <li>電話番号</li>
+            <li>病名</li>
+            <li>薬の実名</li>
+            <li>カルテ内容</li>
+            <li>家族の実名</li>
+            <li>写真</li>
+            <li>介護記録の原文</li>
+          </ul>
+        </div>
+
+        <div class="safety-ok">
+          <div class="safety-ok-title">✅ このアプリがすること</div>
+          <p>
+            訪問前メモを整理するデモです。<br>
+            架空データだけを使います。<br>
+            医療判断はしません。<br>
+            診断もしません。<br>
+            薬の判断もしません。
+          </p>
+        </div>
+
+        <div class="not-needed-section">
+          <div class="not-needed-title">📦 v0.1 では不要なもの</div>
+          <ul class="not-needed-list">
+            <li>入力フォーム</li>
+            <li>保存機能</li>
+            <li>利用者追加</li>
+            <li>検索</li>
+            <li>設定画面</li>
+            <li>ログイン</li>
+            <li>外部API</li>
+            <li>カルテ連携</li>
+            <li>地図連携</li>
+          </ul>
+        </div>
+
+        <div class="safety-section">
+          <div class="safety-section-title" style="color: var(--green-dark);">📢 共有範囲について</div>
+          <p style="font-size:14px; line-height:1.7; color: var(--text);">
+            このデモで作成された共有メモ案は、実際の業務では所定の方法で共有してください。
+            共有してよい内容と、事業所内だけのメモを分けて管理することが大切です。
+            判断が必要な内容は必ず事業所へ確認してください。
+          </p>
+        </div>
+      </section>
+
+    </main><!-- /screens -->
+
+    <!-- 下部タブバー -->
+    <nav id="tab-bar">
+      <button class="tab-btn active" data-tab="schedule">
+        <span class="tab-icon">📅</span>
+        今日の予定
+      </button>
+      <button class="tab-btn" data-tab="torisetsu">
+        <span class="tab-icon">👤</span>
+        トリセツ
+      </button>
+      <button class="tab-btn" data-tab="contact">
+        <span class="tab-icon">☎️</span>
+        連絡メモ
+      </button>
+      <button class="tab-btn" data-tab="safety">
+        <span class="tab-icon">🦺</span>
+        安全さん
+      </button>
+    </nav>
+
+  </div><!-- /app -->
+
+  <script src="script.js"></script>
+</body>
+</html>
